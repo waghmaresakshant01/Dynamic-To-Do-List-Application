@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBook | 3D To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow"></div>
+        <div class="desk-texture"></div>
+    </div>
+
+    <div class="landing-ui">
+        <h1>TaskBook</h1>
+        <p>3D To-Do List Notebook</p>
+        <button id="open-btn" class="btn">Open Notebook <span class="icon">➔</span></button>
+    </div>
+
+    <div class="scene">
+        <div class="book" id="book">
+            <!-- Back Cover -->
+            <div class="cover back-cover"></div>
+            
+            <!-- Right Page -->
+            <div class="page right-page">
+                <div class="page-content">
+                    <h2 class="handwriting">Add New Task</h2>
+                    <form id="task-form" class="task-form">
+                        <div class="input-group">
+                            <input type="text" id="task-input" placeholder="Write your task..." autocomplete="off" required>
+                            <button type="submit" class="submit-btn" aria-label="Save Task">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="tabs">
+                        <button class="tab color-1" data-category="Urgent" aria-label="Urgent Tasks" title="Urgent"></button>
+                        <button class="tab color-2" data-category="Work" aria-label="Work Tasks" title="Work"></button>
+                        <button class="tab color-3" data-category="Personal" aria-label="Personal Tasks" title="Personal"></button>
+                        <button class="tab color-4" data-category="Learning" aria-label="Learning Tasks" title="Learning"></button>
+                        <button class="tab color-5" data-category="Ideas" aria-label="Ideas" title="Ideas"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Page -->
+            <div class="page left-page">
+                <div class="page-content">
+                    <h2 class="handwriting underline editable-title" id="category-title" contenteditable="true" spellcheck="false" title="Click to rename category">Work Tasks</h2>
+                    <div class="task-list" id="task-list">
+                        <!-- Tasks go here -->
+                    </div>
+                    <div class="pagination-controls" id="pagination">
+                        <button id="prev-page" class="page-btn" aria-label="Previous Page" disabled>&#8592; Prev</button>
+                        <span id="page-info" class="handwriting">1 / 1</span>
+                        <button id="next-page" class="page-btn" aria-label="Next Page" disabled>Next &#8594;</button>
+                    </div>
+                    <div class="star-decoration">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Front Cover -->
+            <div class="cover front-cover">
+                <div class="cover-content">
+                    <div class="tape top-left"></div>
+                    <div class="tape top-right"></div>
+                    <div class="tape bottom-left"></div>
+                    <div class="tape bottom-right"></div>
+                    <div class="label handwriting editable-title" contenteditable="true" spellcheck="false" title="Click to edit notebook name">TO-DO LIST</div>
+                </div>
+                <div class="corners">
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-right"></div>
+                </div>
+            </div>
+            
+            <!-- Spiral Binding -->
+            <div class="spiral-binding"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
